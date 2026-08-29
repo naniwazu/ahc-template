@@ -53,6 +53,21 @@ pahcer list                                       # 過去の結果一覧
 seed の範囲・スレッド数は `pahcer_config.toml` の `[test]` で調整する。
 インタラクティブ問題の場合は `pahcer_config.toml` 末尾のコメントを参照。
 
+## 短期 AHC の生成AI利用ルールへの対応
+
+短期 AHC（AHC070 以降）は開催中の生成AI利用が原則禁止だが、コンテスト前に AI で作ったコードは
+「あらかじめ公開し、提出コードの該当部分に URL を明記」すれば使える
+（[短期 AtCoder Heuristic Contest 生成AI利用ルール - 20260818版](https://info.atcoder.jp/entry/short-ahc-llm-rules-ja)）。
+
+このテンプレートはその前提で作ってある:
+
+- このリポジトリは **public** にしておく（非公開にするとルールを満たせない）
+- `src/main.rs` / `cpp/main.cpp` / `snippets/beam/*.rs` の先頭に公開 URL のコメントがある。
+  **提出コードから消さない**（コードを削っても URL コメントは残す）
+- テンプレートを変更したら、コンテスト開始前に push しておく。公開 URL は `blob/main/...` なので
+  push 済みの内容がそのまま「事前に公開したコード」になる
+- コンテスト中はこのリポジトリを含め、AI にコードを書かせない・見せない
+
 ## VSCode
 
 `.vscode/extensions.json` に推奨拡張を書いてある。開いたときに出る通知から入れる:

@@ -1,3 +1,8 @@
+// Template prepared before the contest (with generative AI), published at:
+//   https://github.com/naniwazu/ahc-template/blob/main/cpp/main.cpp
+// Kept in the submission per the short-term AHC generative AI rules:
+//   https://info.atcoder.jp/entry/short-ahc-llm-rules-ja
+
 #include <bits/stdc++.h>
 using namespace std;
 

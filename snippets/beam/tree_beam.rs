@@ -1,3 +1,7 @@
+// Beam search library by rhoo (https://qiita.com/rhoo/items/2f647e32f6ff2c6ee056)
+// Source: https://github.com/rhoo19937/beam-search-library/blob/main/src/tree_beam.rs
+// Copied via: https://github.com/naniwazu/ahc-template/blob/main/snippets/beam/tree_beam.rs
+
 #[allow(non_camel_case_types)]
 type uint=u16;
 
