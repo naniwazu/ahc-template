@@ -1,0 +1,7 @@
+# Only checks that catch real bugs or slow code; style checks stay off.
+Checks: >
+  bugprone-*,
+  performance-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result

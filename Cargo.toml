@@ -1,0 +1,12 @@
+[package]
+name = "ahc"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+# Pinned to the version available on AtCoder.
+rustc-hash = "=1.1.0"
+
+[profile.release]
+opt-level = 3
+debug = true

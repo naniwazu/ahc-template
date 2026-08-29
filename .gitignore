@@ -1,0 +1,33 @@
+# Rust
+/target
+
+# C++
+/a.out
+# clangd index
+/.cache/
+
+# pahcer results
+/pahcer
+
+# Nix / direnv
+/result
+/result-*
+.direnv/
+
+# Python
+.venv/
+__pycache__/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Contest tools (inputs are regenerated from tools/seeds.txt)
+/tools/in/
+/tools/out/
+/tools/err/
+/tools/target/
+/*.zip
+
+# Editor / OS
+*.log
+.DS_Store
+*:Zone.Identifier

@@ -1,0 +1,61 @@
+[general]
+version = "0.4.0"
+
+[problem]
+problem_name = "ahc000"
+objective = "Max"
+score_regex = '(?m)^\s*Score\s*=\s*(?P<score>\d+)\s*$'
+
+[test]
+start_seed = 0
+end_seed = 100
+threads = 0
+out_dir = "./pahcer"
+
+# ==============================
+#         COMPILE STEPS
+# ==============================
+
+# Compile the user's program
+[[test.compile_steps]]
+program = "cargo"
+args = ["build", "--release"]
+
+# ==============================
+#           TEST STEPS
+# ==============================
+
+# Run the user's program
+[[test.test_steps]]
+program = "./target/release/ahc"
+args = []
+stdin = "./tools/in/{SEED04}.txt"
+stdout = "./tools/out/{SEED04}.txt"
+stderr = "./tools/err/{SEED04}.txt"
+measure_time = true
+
+# Run the visualizer to calculate the score
+[[test.test_steps]]
+program = "cargo"
+args = [
+    "run",
+    "--bin",
+    "vis",
+    "--release",
+    "./in/{SEED04}.txt",
+    "./out/{SEED04}.txt",
+]
+current_dir = "./tools"
+measure_time = false
+
+# NOTE: For an interactive problem, replace the two test steps above with the
+# tester, which runs the solution itself:
+#
+# [[test.test_steps]]
+# program = "cargo"
+# args = ["run", "--bin", "tester", "--release", "../target/release/ahc"]
+# current_dir = "./tools"
+# stdin = "./tools/in/{SEED04}.txt"
+# stdout = "./tools/out/{SEED04}.txt"
+# stderr = "./tools/err/{SEED04}.txt"
+# measure_time = true

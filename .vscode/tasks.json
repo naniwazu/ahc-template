@@ -1,0 +1,26 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "cargo build --release",
+      "type": "shell",
+      "command": "cargo build --release",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": ["$rustc"]
+    },
+    {
+      "label": "g++ cpp/main.cpp",
+      "type": "shell",
+      "command": "g++ -std=c++20 -O2 -Wall -Wextra -o a.out cpp/main.cpp",
+      "group": "build",
+      "problemMatcher": ["$gcc"]
+    },
+    {
+      "label": "pahcer run",
+      "type": "shell",
+      "command": "pahcer run",
+      "group": { "kind": "test", "isDefault": true },
+      "problemMatcher": []
+    }
+  ]
+}

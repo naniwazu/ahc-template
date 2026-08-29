@@ -1,0 +1,27 @@
+{
+  "editor.formatOnSave": true,
+
+  "[rust]": {
+    "editor.defaultFormatter": "rust-lang.rust-analyzer"
+  },
+  "rust-analyzer.check.command": "clippy",
+
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+
+  "[cpp]": {
+    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+  },
+  // Disable the C/C++ extension's own IntelliSense so it does not fight clangd.
+  "C_Cpp.intelliSenseEngine": "disabled",
+
+  "files.exclude": {
+    "**/target": true,
+    "**/.direnv": true
+  }
+}
