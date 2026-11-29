@@ -1,7 +1,7 @@
 # AHC Template
 
 AtCoder Heuristic Contest 用のプロジェクトテンプレート。Nix flake の devShell で
-Rust (cargo)、C++ (g++)、Python (uv)、[pahcer](https://github.com/terry-u16/pahcer)
+Rust (cargo)、C++ (g++)、PyPy、Python (uv)、[pahcer](https://github.com/terry-u16/pahcer)
 を揃える。
 
 ## 環境
@@ -18,6 +18,7 @@ devShell に入るもの:
 | --- | --- |
 | Rust | rustc, cargo, clippy, rustfmt, rust-analyzer |
 | C++ | gcc (g++), gdb, clang-tools (clangd / clang-format / clang-tidy) |
+| PyPy | pypy3（ジャッジと同じ PyPy 3.11-v7.3.20） |
 | Python | uv, python3, ruff |
 | テスト実行 | pahcer 0.4.0 |
 
@@ -46,6 +47,7 @@ rm -rf .git && git init
 ```bash
 pahcer run                                        # Rust 解 (src/main.rs)
 pahcer run --setting-file pahcer_config_cpp.toml  # C++ 解 (cpp/main.cpp)
+pahcer run --setting-file pahcer_config_pypy.toml # PyPy 解 (py/main.py)
 pahcer run -c "焼きなまし 2s"                      # コメント付き
 pahcer list                                       # 過去の結果一覧
 ```

@@ -59,6 +59,9 @@
           python3
           ruff
 
+          # PyPy: alternative solution language (AtCoder judge: PyPy 3.11-v7.3.20)
+          pypy3
+
           # Local test runner
           pahcer
         ];
