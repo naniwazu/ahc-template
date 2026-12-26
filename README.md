@@ -64,7 +64,7 @@ seed の範囲・スレッド数は `pahcer_config.toml` の `[test]` で調整�
 このテンプレートはその前提で作ってある:
 
 - このリポジトリは **public** にしておく（非公開にするとルールを満たせない）
-- `src/main.rs` / `cpp/main.cpp` / `snippets/beam/*.rs` の先頭に公開 URL のコメントがある。
+- `src/main.rs` / `cpp/main.cpp` / `py/main.py` / `snippets/beam/*.rs` の先頭に公開 URL のコメントがある。
   **提出コードから消さない**（コードを削っても URL コメントは残す）
 - テンプレートを変更したら、コンテスト開始前に push しておく。公開 URL は `blob/main/...` なので
   push 済みの内容がそのまま「事前に公開したコード」になる

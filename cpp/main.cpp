@@ -35,6 +35,29 @@ struct Rng {
     double next_f64() { return (next_u64() >> 11) * (1.0 / (1ULL << 53)); }
 };
 
+// Simulated annealing driver (maximization). step(threshold) proposes one move,
+// computes delta = new_score - old_score, and applies it iff delta >= threshold.
+// For minimization, pass delta = old_score - new_score.
+// The clock is read every CHECK_INTERVAL steps (a power of two): lower it to 1
+// when a single step is slow, or the time limit will be overshot.
+template <int CHECK_INTERVAL = 64, class Step>
+long long anneal(const Timer& timer, Rng& rng, double time_limit, double temp_start,
+                 double temp_end, Step step) {
+    static_assert(CHECK_INTERVAL > 0 && (CHECK_INTERVAL & (CHECK_INTERVAL - 1)) == 0);
+    const double begin = timer.elapsed();
+    double temp = temp_start;
+    for (long long iter = 0;; iter++) {
+        if ((iter & (CHECK_INTERVAL - 1)) == 0) {
+            const double now = timer.elapsed();
+            if (now >= time_limit) return iter;
+            const double progress = (now - begin) / (time_limit - begin);
+            temp = temp_start * pow(temp_end / temp_start, progress);
+        }
+        // Same as accepting with probability exp(delta / temp); 1 - u avoids log(0).
+        step(temp * log(1.0 - rng.next_f64()));
+    }
+}
+
 // ============================================================
 //                             Main
 // ============================================================
